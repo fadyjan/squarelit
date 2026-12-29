@@ -252,8 +252,10 @@ footer .wrap { padding-block: calc(32 * var(--u)) calc(36 * var(--u)); }
   .hero .wrap { padding-top: calc(96 * var(--u)); min-height: 0; }
   .hero-row { display: block; margin-top: calc(24 * var(--u)); }
   .hero-row .btn { display: block; margin-top: 28px; }
-  .lineup { height: calc(376 * var(--u)); margin: calc(32 * var(--u)) calc(-16 * var(--u)) 0; overflow: clip; }
-  .look { left: calc((var(--x) - 403) * .68 * var(--u) - 42 * var(--u)); top: calc(var(--y) * .68 * var(--u)); width: calc(var(--w) * .68 * var(--u)); }
+  .lineup { height: calc(376 * var(--u)); margin: calc(32 * var(--u)) calc(-16 * var(--u)) 0; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .lineup::-webkit-scrollbar, .cards::-webkit-scrollbar { display: none; }
+  .track { position: relative; width: calc(979 * var(--u)); height: 100%; }
+  .look { left: calc(var(--x) * .68 * var(--u)); top: calc(var(--y) * .68 * var(--u)); width: calc(var(--w) * .68 * var(--u)); }
 
   .head { display: block; }
   .head .lead, .cal .head .lead, .looks .head .lead, .sizes .head .lead { width: auto; max-width: 34em; padding-top: 0; margin-top: 20px; }
@@ -295,9 +297,10 @@ footer .wrap { padding-block: calc(32 * var(--u)) calc(36 * var(--u)); }
 
   .share .wrap { height: auto; padding-top: calc(70 * var(--u)); }
   .share .lead { max-width: 34em; margin-top: 20px; }
-  .cards { --k: calc(.82 * var(--u)); position: relative; inset: auto; height: calc(470 * var(--u)); margin-top: 32px; }
-  .polaroid, .grid { display: none; }
-  .receipt { --x: 6; --y: 40; z-index: 1; } .number { --x: 196; --y: 0; }
+  .cards { --k: calc(.82 * var(--u)); position: static; display: flex; align-items: center; gap: calc(26 * var(--u)); margin: 12px calc(-16 * var(--u)) 0; padding: calc(34 * var(--u)) calc(24 * var(--u)) calc(56 * var(--u)); overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: calc(24 * var(--u)); scrollbar-width: none; pointer-events: auto; }
+  .card { position: static; flex: none; scroll-snap-align: start; }
+  .card:last-child { scroll-snap-align: end; }
+  .receipt { order: -1; }
 
   .themes { display: block; }
   .half, .half.paper { --k: calc(.88 * var(--u)); height: calc(720 * var(--u)); padding: calc(64 * var(--u)) calc(16 * var(--u)) 0; }
@@ -367,7 +370,7 @@ footer .wrap { padding-block: calc(32 * var(--u)) calc(36 * var(--u)); }
   .play .dot-x { animation: dot-x 1.2s linear .4s backwards; } .play .dot-y { animation: dot-y 1.2s .4s backwards; } .play .dot { animation: dot-s 1.2s var(--ease-in-out) .4s backwards; }
 
   @media (max-width: 859px) {
-    .label { --from: -60px; } .number { --at: 190ms; --dx: calc(-120 * var(--u)); } .receipt { --at: 100ms; --dx: calc(40 * var(--u)); }
+    .label { --from: -60px; } .card { --dx: 0px; } .receipt { --at: 100ms; } .polaroid { --at: 190ms; }
     .play.paper .phone, .play .tag-pro { animation-delay: .1s; }
   }
 }
